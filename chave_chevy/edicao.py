@@ -94,7 +94,7 @@ def iniciar_edicao_de_perfil(perfil: tuple[str, str]) -> tuple:
     senha = nova_senha if not nova_senha.strip() in (senha, "") else senha
 
 
-    return (novo_nome, nova_senha)
+    return (nome, senha) # Fatal
 
 
 @log_logoso.run_function
@@ -160,4 +160,7 @@ def iniciar_loop():
 
 
 if __name__=='__main__':
-    iniciar_loop()
+    # iniciar_loop()
+    dados = ("BentooTheFox", "B3nt00", )
+    perfil_editado = iniciar_edicao_de_perfil(dados)
+    print(f"{perfil_editado=}")
