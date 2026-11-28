@@ -11,8 +11,7 @@ from chave_chevy.objetos.tela import Tela
 
 _setup_logger()
 
-clear = lambda: system("cls" if name=='nt' else "clear")
-
+clear = lambda: system("cls" if name == "nt" else "clear")
 
 
 mapa = {
@@ -20,13 +19,12 @@ mapa = {
     Tela.DE_CRIACAO: criacao.iniciar_loop,
     Tela.DE_EDICAO: edicao.iniciar_loop,
     Tela.DE_VISUALIZAR: visualizacao.iniciar_loop,
-    Tela.SAIR: 99
-#TODO Tela.DE_EXCLUIR: exclusao.iniciar_loop,
+    Tela.SAIR: 99,
+    # TODO Tela.DE_EXCLUIR: exclusao.iniciar_loop,
 }
 
 ESTADO = Tela.PRINCIPAL
-# clear()
-# Mapeamento
+
 while ESTADO != Tela.SAIR:
     funcao = mapa[ESTADO]
     novo_estado = funcao()
@@ -37,7 +35,8 @@ while ESTADO != Tela.SAIR:
     else:
         print("Opção inválida ou quebrada.")
         sleep(1)
-        clear()
         ESTADO = Tela.PRINCIPAL
+
+    clear()
 
 print("Bye!")

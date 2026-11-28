@@ -1,7 +1,7 @@
 try:
     from database import gerenciamento_de_dados as db
     from principal import clear
-    from ferramentas.artista_artoso import construir_coloracao, Cores, reset
+    from ferramentas.artista_artoso import construir_coloracao, Cores, reset, aviso
     from objetos.tela import Tela
     from ferramentas.imprimir_tabela import imprimir_tabela
     from seguridad import log_logoso
@@ -9,7 +9,7 @@ except:
     from .database import gerenciamento_de_dados as db
     from .principal import clear
     from .objetos.tela import Tela
-    from .ferramentas.artista_artoso import construir_coloracao, Cores, reset
+    from .ferramentas.artista_artoso import construir_coloracao, Cores, reset, aviso
     from .ferramentas.imprimir_tabela import imprimir_tabela
     from .seguridad import log_logoso
 
@@ -64,7 +64,10 @@ def iniciar_loop():
     dados = db.consultar_logins()
 
     if not dados:
-        print("Ops! Você ainda não criou nenhum perfil!")
+        print(
+            aviso("Ops! Você ainda não criou nenhum perfil!")
+        )
+        print()
 
     else:
         imprimir_tabela(dados)

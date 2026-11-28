@@ -76,22 +76,23 @@ def iniciar_edicao_de_perfil(perfil: tuple[str, str]) -> tuple:
     senha = perfil[1]
 
     # Nome
-    print("Vamos começar pelo NOME/NICK.")
-    print("Atual:", nome)
     novo_nome = input(
-        "Que nome deseja pôr? (Deixe em branco para pular e manter como está) >> "
+        "Vamos começar pelo NOME/NICK. \n"
+        + f"Atual: {artista_artoso.construir_coloracao(cor_do_texto=artista_artoso.Cores.AMARELO)}{nome} \n"
+        + "Que nome deseja pôr? (Deixe em branco para pular e manter como está) >> "
     )
-    if novo_nome and novo_nome != nome:
-        nome = novo_nome
 
     # Senha
-    print("Perfeito. Quase acabando, companheir@! Vamos ver sua senha.")
-    print("Atual:", senha)
     nova_senha = input(
-        "Como deve ser a senha nova? (Deixe em branco para pular e manter como está) >> "
+        "Perfeito. Quase acabando, companheir@! Vamos ver sua SENHA. \n"
+        + f"Atual: {artista_artoso.construir_coloracao(cor_do_texto=artista_artoso.Cores.CIANO)}{senha} \n"
+        + "Como deve ser a senha nova? (Deixe em branco para pular e manter como está) >> "
     )
-    if nova_senha and nova_senha != senha:
-        senha = nova_senha
+
+    
+    nome = novo_nome if not novo_nome.strip() in (novo_nome, "") else nome
+    senha = nova_senha if not nova_senha.strip() in (senha, "") else senha
+
 
     return (novo_nome, nova_senha)
 
@@ -107,6 +108,13 @@ def iniciar_loop():
 
     # Preparação de dados:
     logins = gerenciamento_de_dados.consultar_logins()
+    if not logins:
+        input(
+            artista_artoso.erro(
+                "Amig@, você não pode editar logins porque você não criou NENHUM ainda!\n")
+            +   "Pressione Enter para voltar.")
+        return Tela.PRINCIPAL
+
     imprimir_tabela.clear()
 
     # Loop principal
@@ -126,6 +134,9 @@ def iniciar_loop():
 
         except KeyboardInterrupt:
             perfil_escolhido = escolher_perfil()
+            try: perfil_escolhido[0] and perfil_escolhido[1]
+            except (IndexError, TypeError):
+                continue
 
             match perfil_escolhido:
                 case "/lista":
@@ -144,5 +155,9 @@ def iniciar_loop():
                     else:
                         gerenciamento_de_dados.salvar()
                         continue
-
+        
 #endregion
+
+
+if __name__=='__main__':
+    iniciar_loop()
