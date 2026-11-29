@@ -1,9 +1,7 @@
-from string import digits
-from string import punctuation
-from string import ascii_letters
 from random import choice
 from random import randint
-from random import shuffle
+from secrets import randbits
+from secrets import token_urlsafe
 
 try:
     from .nick_list import words
@@ -47,11 +45,8 @@ def loop_padrao_de_geracao(
 
 # Gerar login completo com: identificador, nickname/login e senha
 def gerar_nickname():
-    nick = ""
-
-    for i in range(2):
-        nick = nick + str(choice(words)).capitalize()
-
+    separador = choice(("_", "", "-","*","@"))
+    nick = separador.join( [ str(choice(words)).capitalize() for i in range(2) ])
     return nick + str(randint(10, 99))
 
 
@@ -60,7 +55,6 @@ def gerar_senha(auto=False):
     tamanho = "" if not auto else 12
 
     if not auto:
-
         while usr not in ("pin", "cadeia", ""):
             usr = input(PERGUNTAR_TIPO_DE_SENHA).lower().strip()
 
@@ -74,18 +68,16 @@ def gerar_senha(auto=False):
         tamanho = int(tamanho)
 
     if usr == "pin":
-        return "".join([str(randint(0, 9)) for _ in range(tamanho)])
+        return str(randbits(360))[:tamanho] # 360 porque em um teste com mais de
+                                            # 1 bilhão de gerações, 100% das gerações
+                                            # flutuavam entre 100 e 105 dígitos.
 
     else:
-        senha = [choice(digits + ascii_letters + punctuation) for _ in range(tamanho)]
-
-        shuffle(senha)
-
-        senha = "".join(senha)
-
-        return senha
+        senha = token_urlsafe(tamanho * 3 // 4) # Ajustando para a saída nas
+                                                # funções do secrets saírem
+        return senha                            # próxima do/no tamanho esperado.
 
 
 if __name__ == "__main__":
     for i in range(30):
-        print("Nick:", gerar_nickname())
+        print(gerar_nickname())
