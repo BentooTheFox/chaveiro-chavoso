@@ -1,88 +1,104 @@
-### ESTRUTURA DO PROJETO
-CHAVEIRO CHAVOSO.git:
-│   .gitignore
-│   main.py -> Reunião e orquestramento do fluxo dos estados do programa
-│   readme.txt -> :3 readme
-|
-├───chave_chevy
-│   │   criacao.py        -> Arquivo responsável APENAS pela CRIAÇÃO de novos perfis
-│   │   edicao.py         -> || APENAS pela EDIÇÃO de perfis existentes
-│   │   exclusao.py       -> || APENAS pela EXCLUSÃO de perfis existentes
-│   │   principal.py      -> || APENAS pela INTRODUÇÃO ao programa
-│   │   visualizacao.py   -> || APENAS pela VISUALIZACAO e checagem de perfis existentes
-│   │   
-│   ├───database
-│   │       gerenciamento_de_dados.py -> Manipulação do banco de dados
-│   │       sql_queries.py -> Strings grandes de queries SQL (para não poluir o código do ´gerenciamento_de_dados.py´)
-│   │       verificador_de_integridade_de_caminho.py -> Pequena ferramenta que garante que o caminho até o banco de dados seja 100% garantido
-│   │       
-│   ├───ferramentas
-│   │   │   geramento_chavoso.py -> Geração de nicks e senhas + customização
-│   │   │   
-│   │   └───enfeites
-│   │           artista_artoso.py -> Programinha extra para automatizar enfeites e efeitos artísticos sem o colorama
-│   │           
-│   └───objetos
-│           tela.py -> Objeto 'Tela'
-│           
-└───data # (Gerado automaticamente pelo programa)
-        Clavium.db -> Banco de dados onde os perfis são guardados
+# Chaveiro Chavoso 🗝
+
+> Simples Gerenciador de Perfis/Senhas
+
+![Python](https://img.shields.io/badge/Python-yellow)
+![MIT](https://img.shields.io/badge/license-MIT-darkgreen)
+![Sem IA](https://img.shields.io/badge/Sem_IA-F97316)
+![Bentoo](https://img.shields.io/badge/Bentoo_:3-F97316)
+
+#### ⚠ Antes de mais nada, um aviso:
+**O CHAVEIRO-CHAVOSO _NÃO_ SUBSTITUI AUTENTICADORES REAIS E _NÃO_ É RECOMENDADO PARA CONFIAR SENHAS DE GRANDE IMPORTÂNCIA - FAÇA POR CONTA E RISCO. Em breve, farei com que ele seja mais confiável, mas por hora, EVITE pôr credenciais importantes**.
+
+## 📝 Descrição
+
+O Chaveiro-Chavoso é um gerenciador de senhas 100% local e fácil de usar, construído em Python puro (vanilla), construído com um padrão _semelhante_ à Máquina de Estados clássica:
+- Cada menu/tela = função/contexto isolado
+- Todo o assunto de um contexto X, NUNCA deve interferir no contexto de Y
+
+
+### 🛠 Ferramentas que o Programa Utiliza:
+- SQLite3
+- Random
+- Pathlib
+- Logging
+
+### ✨ Funcionalidades
+- Geração de nicks
+- Geração de senhas (PIN e cadeia de caracteres)
+- Edição direta de perfis gerados
+- Controle total pertence ao usuário
+- ZERO conexão com a rede
+
+
+### 📦 Como Obter o Programa:
+#### Método 1 - Via Git:
+```cmd
+git clone https://github.com/BentooTheFox/Chaveiro-Chavoso
+```
+
+---
+#### Método 2 - Sem Git:
+Passo 1: Baixe o código (.zip) [neste repositório](https://github.com/BentooTheFox/Chaveiro-Chavoso)
+
+Passo 2: Extraia onde desejar
+
+---
+#### Método 3 - Sem Git e sem Python:
+Passo 1: Baixe o programa na versão RELEASE [neste repositório](https://github.com/BentooTheFox/Chaveiro-Chavoso)
+
+Passo 2: Execute e seja feliz :3
+
+
+## 💻 Como Usar o Programa 🐍:
+Pré-requisitos:
+- [Python 3+](https://www.python.org/)
+
+Passo 1: Navegue até a pasta baixada (Chaveiro-Chavoso)
+```cmd
+cd Chaveiro-Chavoso
+```
+
+Passo 2: Inicie o programa
+```cmd
+python main.py
+```
+
+
+## ⚠ Aviso Importante:
+ **O CHAVEIRO-CHAVOSO _NÃO_ SUBSTITUI AUTENTICADORES REAIS E _NÃO_ É RECOMENDADO PARA CONFIAR SENHAS DE GRANDE IMPORTÂNCIA - FAÇA POR CONTA E RISCO. Em breve, farei com que ele seja mais confiável, mas por hora, EVITE pôr credenciais importantes**.
+
+
+---
+# ESTRUTURA DO PROJETO
+
+
+### 🖥 MENUS/TELAS (chave_chevy/*.py):
+Todo menu contém 3 partes fundamentais:
+
+### 1- Texto/Painel:
+Mostra ao usuário onde ele está e o que está acontecendo no momento, um ESTADO. Geralmente neste padrão:
+
+        ARTE ASCII
+        BANNER/Instrução
+
+        [opções disponíveis/orientação]
+
+        99 - Voltar/Sair
+        ------
+
+        >> prompt de input e aguardar movimento do usuário
+---
+### 2- Instrução + 3- Resposta ao programa principal:
+Diz ao usuário o que o PROGRAMA espera que o usuário faça/diga. Nessa parte, dedico-me a impedir o usuário de avançar e TAMBÉM o programa de quebrar caso haja alguma resposta inválida. Em outras palavras, o usuário ficará "preso" aqui até que responda de forma válida OU que feche o programa. Exemplo (meramente explicativo):
         
+        while True:
+            # ... Kool Kode
+            if INVALID:
+                print("Ops! Try again brah")
+                continue
 
-
-
-
-
-
-
-
-
-
-
-
-### ESTRUTURA DE MENUS/TELAS
-
-Todo menu contém 3 partes:
-- Texto/Painel - Mostra ao usuário onde ele está e o que está acontecendo no momento, um ESTADO.
-- Instrução - Diz ao usuário o que o PROGRAMA espera que o usuário faça/diga
-- Retorno - RETORNA a resposta do usuário para o programa principal e (É AQUI que ocorre a MUDANÇA de ESTADO)
-
-
-# Parte 1 - Texto/Painel
-Geralmente, os painéis terão uma estrutura como essa abaixo:
-
-ARTE ASCII
-BANNER/Instrução
-
-[opções disponíveis/orientação]
-
-99 - Voltar/Sair
-------
-
->> prompt de input e aguardar movimento do usuário
-
-
-# Parte 2 - Instrução
-    Nessa parte, dedico-me a impedir o usuário de avançar
-    e TAMBÉM o programa de quebrar caso haja alguma resposta inválida.
-    Em outras palavras, o usuário ficará "preso" aqui até que
-    responda de forma válida OU que feche o programa.
-    Exemplo (meramente explicativo):
-    
-    while True:
-        # ... Kool Kode
-        if INVALID:
-            print("Ops! Try again brah")
-            continue
-
-        return usr # <--- Esse retorno é a própria Parte 3
-
-# Parte 3
-    Retornar resposta ao programa principal,
-    onde ele processará o retorno do usuário
+            return DESTINY # <--- Esse retorno é a própria Parte 3
 
 
 MANTRA: "MENU NÃO É PAINEL DE CONTROLE, É ORIENTADOR."
-
-
-
