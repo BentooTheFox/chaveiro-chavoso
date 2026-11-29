@@ -56,6 +56,14 @@ def inserir_login(tupla_de_credenciais: tuple):
 
 
 def excluir_perfil(idd=None):
+    """Exclui uma linha com base no ID, que é um valor ÚNICO que se autoincrementa
+    à medida que a tabela cresce.
+    
+    idd: int | tuple[int, ]"""
+
+    if isinstance(idd, int):
+        idd = (idd, )
+
     try:
         banco.execute(sql_queries.EXCLUIR_LINHA_PELO_ID, idd)
         logging.info("Exclusão realizada.")
@@ -100,7 +108,7 @@ def consultar_login_por(credencial, metodo=ID):
 
 
 def consultar_login_por_nome(nome):
-    cursor.execute("SELECT perfil, senha FROM chavosaria WHERE perfil = ?", (nome,))
+    cursor.execute("SELECT id, perfil, senha FROM chavosaria WHERE perfil = ?", (nome,))
     result = cursor.fetchone()
     return result
 
