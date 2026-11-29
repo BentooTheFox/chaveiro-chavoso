@@ -43,16 +43,10 @@ Passo 1: Baixe o código (.zip) [neste repositório](https://github.com/BentooTh
 
 Passo 2: Extraia onde desejar
 
----
-#### Método 3 - Sem Git e sem Python:
-Passo 1: Baixe o programa na versão RELEASE [neste repositório](https://github.com/BentooTheFox/Chaveiro-Chavoso)
-
-Passo 2: Execute e seja feliz :3
-
 
 ## 💻 Como Usar o Programa 🐍:
 Pré-requisitos:
-- [Python 3+](https://www.python.org/)
+- [Python 3.6+](https://www.python.org/)
 
 Passo 1: Navegue até a pasta baixada (Chaveiro-Chavoso)
 ```cmd
